@@ -50,7 +50,7 @@ export function Navbar() {
       <div className="container mx-auto px-4 flex items-center justify-between">
         <Link href="/">
           <a className="text-2xl font-display font-bold tracking-tighter hover:opacity-80 transition-opacity">
-            ALEX<span className="text-primary">DEV</span>
+            BAHA<span className="text-primary">444</span>
           </a>
         </Link>
 
