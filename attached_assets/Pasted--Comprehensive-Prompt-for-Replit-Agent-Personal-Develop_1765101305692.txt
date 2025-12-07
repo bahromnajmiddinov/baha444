@@ -1,0 +1,324 @@
+# Comprehensive Prompt for Replit Agent - Personal Developer Portfolio Website
+
+```
+Create a full-stack personal portfolio website for a Python Backend Developer with the following specifications:
+
+## TECH STACK
+- **Frontend**: Next.js 14+ with App Router, TypeScript, Tailwind CSS, shadcn/ui components
+- **Backend**: Django REST Framework (DRF)
+- **Database**: PostgreSQL
+- **Authentication**: JWT tokens for admin panel
+- **Deployment Ready**: Environment-based configuration
+
+## CORE FEATURES
+
+### 1. PUBLIC PAGES
+Create the following pages with smooth animations and modern UI:
+
+**Homepage (`/`)**
+- Hero section with animated introduction
+- Featured projects showcase (3-4 projects)
+- Skills overview (Python, Django, Odoo, PostgreSQL, React, etc.)
+- Recent blog posts preview (3 latest)
+- Call-to-action section
+- Include components: ContainerScroll, HandWrittenTitle, TextRotate
+
+**About Me (`/about`)**
+- Professional bio and background
+- Tech stack and expertise (Django, Odoo, DRF, Python, frontend skills)
+- Career timeline with Timeline component
+- Professional experience
+- Education and certifications
+- Downloadable resume/CV button
+
+**Projects (`/projects`)**
+- Grid/card layout of all projects
+- Filter by technology (Django, Odoo, React, etc.)
+- Each project card shows:
+  - Project thumbnail/screenshot
+  - Title and brief description
+  - Tech stack tags
+  - Links (Live demo, GitHub if applicable)
+  - Click to view detailed project page
+- Include WaitlistHero style animations
+
+**Project Detail (`/projects/[slug]`)**
+- Full project description
+- Multiple screenshots/images gallery
+- Technologies used
+- Challenges and solutions
+- Links to live demo and code repository
+- Related projects section
+
+**Blog (`/blog`)** 
+- Blog posts list with pagination
+- Categories/tags filter
+- Search functionality
+- Each post shows: thumbnail, title, excerpt, date, reading time
+- Opens in same page (not new tab)
+- Include GooeyText component for headings
+
+**Blog Post Detail (`/blog/[slug]`)**
+- Full article content with rich text formatting
+- Table of contents for long articles
+- Code syntax highlighting
+- Author info and publish date
+- Share buttons (Twitter, LinkedIn, Facebook)
+- Related posts section
+- Comments section (optional)
+
+**Contact (`/contact`)**
+- Contact form (name, email, subject, message)
+- Email: [your-email]
+- Social media links (LinkedIn, GitHub, Twitter, etc.)
+- Location: Tashkent, Uzbekistan
+- Form submissions saved to database and email notification
+- Include inverted cursor effect
+
+### 2. ADMIN PANEL (`/admin`)
+Create a secure admin dashboard to manage all content:
+
+**Authentication**
+- Login page with JWT authentication
+- Protected routes (redirect to login if not authenticated)
+- Logout functionality
+- Token refresh mechanism
+
+**Dashboard**
+- Overview statistics (total projects, blog posts, messages)
+- Recent contact form submissions
+- Quick actions
+
+**Projects Management**
+- CRUD operations for projects
+- Rich text editor for descriptions
+- Image upload (multiple images per project)
+- Technology tags management
+- Slug auto-generation from title
+- Published/Draft status
+- SEO fields (meta title, description, keywords)
+
+**Blog Management**
+- CRUD operations for blog posts
+- Rich markdown/WYSIWYG editor
+- Featured image upload
+- Categories and tags
+- SEO optimization fields
+- Published/Draft status
+- Scheduled publishing
+- Reading time auto-calculation
+
+**Profile/About Management**
+- Edit about me content
+- Update skills and expertise
+- Manage timeline entries
+- Upload resume/CV
+
+**Messages**
+- View all contact form submissions
+- Mark as read/unread
+- Reply functionality
+- Delete messages
+
+**Settings**
+- Site configuration (site name, tagline, etc.)
+- Social media links
+- Email settings for notifications
+- SEO default settings
+
+### 3. MULTILINGUAL SUPPORT
+Implement i18n with three languages:
+- **Primary**: Uzbek (uz)
+- **Secondary**: Russian (ru), English (en)
+- Language switcher in header
+- All content translatable in admin panel
+- URL-based language routing (`/uz/`, `/ru/`, `/en/`)
+- Automatic language detection based on browser settings
+
+### 4. THEME SWITCHING
+- Dark mode and light mode toggle
+- Persistent theme preference (localStorage)
+- Smooth theme transitions
+- System preference detection
+- Theme-aware components and images
+
+### 5. SEO OPTIMIZATION
+- Dynamic meta tags for all pages
+- Open Graph tags for social sharing
+- Structured data (JSON-LD) for:
+  - Personal profile
+  - Blog posts
+  - Projects
+- XML sitemap generation
+- robots.txt configuration
+- Canonical URLs
+- Alt text for all images
+- Semantic HTML structure
+
+### 6. RESPONSIVE DESIGN
+- Mobile-first approach
+- Breakpoints: mobile (< 768px), tablet (768px-1024px), desktop (> 1024px)
+- Touch-friendly navigation on mobile
+- Optimized images for different screen sizes
+- Hamburger menu for mobile
+- Test on various devices
+
+## DJANGO BACKEND STRUCTURE
+
+### Models
+```python
+# projects/models.py
+- Project (title, slug, description, content, thumbnail, images, technologies, live_url, github_url, featured, published, created_at, seo_title, seo_description)
+
+# blog/models.py
+- Category (name, slug)
+- Tag (name, slug)
+- BlogPost (title, slug, content, excerpt, featured_image, author, category, tags, published, publish_date, reading_time, seo_title, seo_description)
+
+# core/models.py
+- About (bio, skills, resume_file, updated_at)
+- TimelineEntry (title, description, date, order)
+- ContactMessage (name, email, subject, message, is_read, created_at)
+- SiteSettings (key, value)
+- Translation (model, field, language, object_id, content)
+```
+
+### API Endpoints
+```
+# Public API
+GET /api/projects/ - List all published projects
+GET /api/projects/:slug/ - Project detail
+GET /api/blog/ - List all published blog posts
+GET /api/blog/:slug/ - Blog post detail
+GET /api/about/ - About me content
+POST /api/contact/ - Submit contact form
+
+# Admin API (authenticated)
+POST /api/auth/login/
+POST /api/auth/logout/
+POST /api/auth/refresh/
+
+CRUD /api/admin/projects/
+CRUD /api/admin/blog/
+CRUD /api/admin/about/
+GET /api/admin/messages/
+PATCH /api/admin/messages/:id/
+```
+
+## PREMIUM UI COMPONENTS TO INTEGRATE
+Use the provided components from the documents:
+1. **ContainerScroll** - Hero section animations
+2. **Timeline** - Career/experience timeline
+3. **TextRoll** - Animated text effects
+4. **HandWrittenTitle** - Creative section headings
+5. **WaitlistHero** - Contact form inspiration
+6. **Cursor** - Custom cursor effect on certain pages
+7. **GooeyText** - Page transition effects
+8. **TextRotate** - Skills/expertise showcase
+
+## ADDITIONAL FEATURES
+- Loading states and skeletons
+- Error boundaries and 404 page
+- Toast notifications for user actions
+- Smooth page transitions
+- Lazy loading for images
+- Performance optimization (code splitting, lazy loading)
+- Analytics integration ready (Google Analytics)
+- Newsletter subscription (optional)
+- RSS feed for blog
+- Breadcrumb navigation
+- Back to top button
+- Print-friendly blog post layout
+
+## PROJECT STRUCTURE
+```
+/
+├── frontend/ (Next.js)
+│   ├── app/
+│   │   ├── [lang]/
+│   │   │   ├── page.tsx (Home)
+│   │   │   ├── about/
+│   │   │   ├── projects/
+│   │   │   ├── blog/
+│   │   │   ├── contact/
+│   │   │   └── admin/
+│   │   └── layout.tsx
+│   ├── components/
+│   │   ├── ui/ (shadcn + custom)
+│   │   ├── layout/
+│   │   └── sections/
+│   ├── lib/
+│   ├── styles/
+│   └── public/
+│
+└── backend/ (Django)
+    ├── core/
+    ├── projects/
+    ├── blog/
+    ├── api/
+    ├── config/
+    └── manage.py
+```
+
+## IMPORTANT NOTES
+1. All external links should open in new tab (`target="_blank" rel="noopener noreferrer"`)
+2. Blog posts open in SAME page, not new tab
+3. Use environment variables for sensitive data
+4. Implement rate limiting on contact form
+5. Add CSRF protection
+6. Sanitize all user inputs
+7. Optimize images automatically
+8. Add loading states for all async operations
+9. Include error handling and user feedback
+10. Make admin panel intuitive and user-friendly
+
+## STYLING GUIDELINES
+- Modern, clean, minimalist design
+- Consistent spacing and typography
+- Smooth animations (use Framer Motion)
+- Professional color scheme (customizable)
+- High contrast for accessibility
+- Focus states for keyboard navigation
+- Proper hover effects
+
+## DEPLOYMENT CHECKLIST
+- Environment variables configuration
+- Database migrations
+- Static files collection
+- CORS settings
+- Production settings (DEBUG=False)
+- Security headers
+- SSL certificate
+- CDN for static assets (optional)
+
+Start with core functionality, then add advanced features progressively. Ensure all features work perfectly before moving to next feature.
+```
+
+---
+
+## FOLLOW-UP PROMPTS FOR REPLIT AGENT
+
+### After Initial Setup:
+```
+1. "Add the ContainerScroll component to the homepage hero section with a screenshot of my latest project"
+
+2. "Integrate the Timeline component in the About page to show my career progression with these entries: [provide your career data]"
+
+3. "Add the TextRotate component to homepage showing my skills: 'Django', 'Odoo', 'Python', 'PostgreSQL', 'REST APIs'"
+
+4. "Implement image optimization and lazy loading for all project and blog images"
+
+5. "Add a rich text editor in the admin panel for blog posts with markdown support"
+
+6. "Create email notification system when someone submits contact form"
+
+7. "Add social share buttons for blog posts (LinkedIn, Twitter, Facebook)"
+
+8. "Implement search functionality for blog posts with filters"
+
+9. "Add resume/CV download functionality in About page"
+
+10. "Create a custom 404 page with navigation back to home"
+```
+
+This comprehensive prompt will guide Replit Agent to build a professional, full-featured portfolio website with all the modern features you need!
